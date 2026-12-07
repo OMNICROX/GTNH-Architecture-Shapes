@@ -1,0 +1,8 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "gtnharch.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["EmbeddiumBlockRendererMixin", "OculusBlockIdsMixin"],
+  "injectors": { "defaultRequire": 0 }
+}

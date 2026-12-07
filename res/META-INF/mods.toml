@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="gtnh_arch"
+version="1.6.0"
+displayName="GTNH ArchitectureCraft Shapes"
+authors="V (1.20.1 port); ArchitectureCraft by gcewing, maintained by TridentMC; shapes by the GTNH contributors"
+logoFile="gtnh_shapes_logo.png"
+credits="Unofficial port, not affiliated with GT: New Horizons. ArchitectureCraft is MIT licensed (see META-INF/LICENSE_ArchitectureCraft.txt)."
+description='''Renders GregTech: New Horizons ArchitectureCraft shapes (roof tiles, slope tiles A/B/C, double roof tiles, models) exactly as in 1.7.10, chunk-baked for performance.'''
+
+[[dependencies.gtnh_arch]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.gtnh_arch]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"

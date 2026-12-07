@@ -1,0 +1,4 @@
+Manifest-Version: 1.0
+Implementation-Title: gtnh_arch
+Implementation-Version: 1.6.0
+MixinConfigs: gtnh_arch.mixins.json
