@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="gtnh_arch"
+version="${version}"
+displayName="${mod_name}"
+authors="V (OMNICROX); ArchitectureCraft by gcewing, maintained by TridentMC; shapes by the GTNH contributors"
+iconFile="gtnh_shapes_logo.png"
+credits="Unofficial port, not affiliated with GT: New Horizons. ArchitectureCraft is MIT licensed (see META-INF/LICENSE_ArchitectureCraft.txt)."
+description='''ArchitectureCraft, rebuilt for modern Minecraft: the full GT: New Horizons shape set (roofs, slopes, curves, windows, pillars and more), rendered just like in 1.7.10 and baked into chunks. Formerly GTNH ArchitectureCraft Shapes.'''
+
+[[dependencies.gtnh_arch]]
+modId="neoforge"
+type="required"
+versionRange="[26.1.2,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.gtnh_arch]]
+modId="minecraft"
+type="required"
+versionRange="[26.1.2,26.2)"
+ordering="NONE"
+side="BOTH"
+
+[[mixins]]
+config="gtnh_arch.neoforge.mixins.json"

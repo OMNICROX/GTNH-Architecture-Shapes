@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "gtnh_arch",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "ArchitectureCraft, rebuilt for modern Minecraft: the full GT: New Horizons shape set (roofs, slopes, curves, windows, pillars and more), rendered just like in 1.7.10 and baked into chunks. Formerly GTNH ArchitectureCraft Shapes.",
+  "authors": ["V (OMNICROX)"],
+  "contributors": ["gcewing (ArchitectureCraft)", "TridentMC (ArchitectureCraft maintainers)", "the GT: New Horizons contributors (shapes)"],
+  "license": "MIT",
+  "icon": "gtnh_shapes_logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["gtnharch.fabric.FabricGtnhArch"],
+    "client": ["gtnharch.fabric.client.FabricGtnhArchClient"],
+    "jade": ["gtnharch.fabric.client.JadeCompat"]
+  },
+  "mixins": ["gtnh_arch.mixins.json"],
+  "accessWidener": "gtnh_arch.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "fabric-api": "*",
+    "minecraft": "~26.2",
+    "java": ">=25"
+  },
+  "custom": {
+    "credits": "Unofficial port, not affiliated with GT: New Horizons. ArchitectureCraft is MIT licensed (see LICENSE_ArchitectureCraft.txt)."
+  }
+}

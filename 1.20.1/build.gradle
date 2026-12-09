@@ -1,0 +1,11 @@
+subprojects {
+    apply plugin: 'java'
+    version = rootProject.mod_version
+    group = rootProject.maven_group
+    java { toolchain.languageVersion = JavaLanguageVersion.of(17) }
+    tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
+    repositories {
+        mavenCentral()
+        maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    }
+}

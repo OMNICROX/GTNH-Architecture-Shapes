@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "gtnharch.neoforge.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "BreakingCracksMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

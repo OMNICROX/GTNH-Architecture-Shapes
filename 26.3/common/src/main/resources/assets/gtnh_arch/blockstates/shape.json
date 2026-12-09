@@ -1,0 +1,1 @@
+{"variants": {"glow=false,waterlogged=false": {"model": "gtnh_arch:block/shape"}, "glow=false,waterlogged=true": {"model": "gtnh_arch:block/shape"}, "glow=true,waterlogged=false": {"model": "gtnh_arch:block/shape"}, "glow=true,waterlogged=true": {"model": "gtnh_arch:block/shape"}}}

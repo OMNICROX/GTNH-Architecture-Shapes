@@ -1,0 +1,58 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+def common = project(':common')
+sourceSets.main.java.srcDir(common.file('src/main/java'))
+sourceSets.main.resources.srcDir(common.file('src/main/resources'))
+
+// dev-only test mod (../devtest), loaded in runClient only, never in the jar
+sourceSets {
+    devtest {
+        java.srcDirs = [rootProject.file('devtest/src/main/java'), rootProject.file('devtest/src/neoforge/java')]
+        resources.srcDirs = [rootProject.file('devtest/src/neoforge/resources')]
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+base { archivesName = "${rootProject.mod_id}-neoforge-${rootProject.minecraft_version}" }
+
+neoForge {
+    version = rootProject.neoforge_version
+    mods {
+        gtnh_arch { sourceSet(sourceSets.main) }
+        gtnh_arch_devtest { sourceSet(sourceSets.devtest) }
+    }
+    runs {
+        client {
+            client()
+            if (project.hasProperty('quickplay')) programArguments.addAll('--quickPlaySingleplayer', project.quickplay)
+        }
+        server { server() }
+    }
+}
+
+dependencies {
+    // Distant Horizons API (compat in gtnharch.compat.DhCompat, only used when DH is installed)
+    compileOnly "maven.modrinth:distanthorizons:${rootProject.dh_version}"
+    compileOnly "maven.modrinth:jade:${rootProject.jade_neoforge_version}"
+    // -Pdh: test the dev client with Distant Horizons
+    if (project.hasProperty('dh')) {
+        runtimeOnly "maven.modrinth:distanthorizons:${rootProject.dh_version}"
+    }
+    // -Psodium: test the dev client with Sodium
+    if (project.hasProperty('sodium')) {
+        runtimeOnly 'maven.modrinth:sodium:mc1.21.1-0.8.15-neoforge'
+    }
+}
+
+processResources {
+    def props = [version: project.version, mod_name: rootProject.mod_name]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+
+jar {
+    manifest { attributes 'Implementation-Title': rootProject.mod_id, 'Implementation-Version': project.version }
+}

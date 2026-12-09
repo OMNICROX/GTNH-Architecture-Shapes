@@ -1,0 +1,62 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
+}
+
+def common = project(':common')
+sourceSets.main.java.srcDir(common.file('src/main/java'))
+sourceSets.main.resources.srcDir(common.file('src/main/resources'))
+
+base { archivesName = "${rootProject.mod_id}-fabric-${rootProject.minecraft_version}" }
+
+// dev-only test mod (../devtest), loaded in runClient only, never in the jar
+sourceSets {
+    devtest {
+        java.srcDirs = [rootProject.file('devtest/src/main/java'), rootProject.file('devtest/src/fabric/java')]
+        resources.srcDirs = [rootProject.file('devtest/src/fabric/resources')]
+        compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+        runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+    }
+}
+
+loom {
+    mods {
+        gtnh_arch { sourceSet sourceSets.main }
+        gtnh_arch_devtest { sourceSet sourceSets.devtest }
+    }
+    accessWidenerPath = file('src/main/resources/gtnh_arch.accesswidener')
+    runs {
+        client {
+            source sourceSets.devtest
+            // Sodium refuses the dev launcher's LWJGL snapshot on Linux; the check is only about old driver crashes
+            if (project.hasProperty('sodium')) vmArg '-Dsodium.checks.issue2561=false'
+            if (project.hasProperty('quickplay')) programArgs '--quickPlaySingleplayer', project.quickplay
+        }
+    }
+}
+
+dependencies {
+    // Distant Horizons API (compat in gtnharch.compat.DhCompat, only used when DH is installed)
+    compileOnly "maven.modrinth:distanthorizons:${rootProject.dh_version}"
+    minecraft "com.mojang:minecraft:${rootProject.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${rootProject.fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
+    compileOnly "maven.modrinth:jade:${rootProject.jade_fabric_version}"
+    // -Psodium: test the dev client with Sodium (0.6+ draws Fabric Rendering API models itself)
+    // -Pdh: test the dev client with Distant Horizons
+    if (project.hasProperty('dh')) {
+        localRuntime "maven.modrinth:distanthorizons:${rootProject.dh_version}"
+    }
+    // no Voxy build for 26.4 yet (2026-12-09); the Voxy mixin stays and is only used when Voxy is installed
+    if (project.hasProperty('sodium')) {
+        // Voxy 0.2.20 wants Sodium 0.9.2
+        localRuntime 'maven.modrinth:sodium:mc26.4-0.9.4-fabric'
+    }
+}
+
+processResources {
+    // the Forge-only files of the shared resources
+    exclude 'pack.mcmeta'
+    def props = [version: project.version, mod_name: rootProject.mod_name]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}

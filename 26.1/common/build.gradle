@@ -1,0 +1,15 @@
+// Code shared by every loader, compiled here against vanilla Minecraft only (Mojang names); each loader project
+// compiles these sources again into its own jar.
+plugins {
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+
+neoForge {
+    neoFormVersion = rootProject.neoform_version
+    accessTransformers = files('accesstransformer.cfg')
+}
+
+dependencies {
+    // Distant Horizons API (compat in gtnharch.compat.DhCompat, only used when DH is installed)
+    compileOnly "maven.modrinth:distanthorizons:${rootProject.dh_version}"
+}

@@ -1,0 +1,8 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="gtnh_arch_devtest"
+version="1"
+displayName="RE:Architecture Craft dev test"

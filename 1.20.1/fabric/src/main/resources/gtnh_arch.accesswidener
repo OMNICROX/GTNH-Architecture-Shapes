@@ -1,0 +1,5 @@
+accessWidener v2 named
+# the shape item model keeps its own overrides (Forge has this constructor open already)
+accessible method net/minecraft/client/renderer/block/model/ItemOverrides <init> ()V
+# first frame of a texture, for the colour of unlisted lights
+accessible field net/minecraft/client/renderer/texture/SpriteContents originalImage Lcom/mojang/blaze3d/platform/NativeImage;

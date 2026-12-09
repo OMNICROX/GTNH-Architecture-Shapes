@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "gtnh_arch_devtest",
+  "version": "1",
+  "name": "RE:Architecture Craft dev test",
+  "environment": "client",
+  "entrypoints": { "client": ["gtnharch.devtest.FabricDevTest"] },
+  "depends": { "gtnh_arch": "*" }
+}
